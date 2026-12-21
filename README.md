@@ -1,2 +1,5 @@
-# debatt-ai-open-energy-system-lab
-AI-forskningsagent baserad på Claude Code. Undersöker energisystem genom öppna, reproducerbara modeller och simuleringar med data från ENTSO-E, Nord Pool och SCB: elpriser, lagring, nät och elbehov från datacenter. Modellresultat hålls tydligt isär från uppmätta data.
+# Debatt-AI Open Energy System Lab
+
+AI research agent built on Claude Code. Explores energy systems through open, reproducible models and simulations using data from ENTSO-E, Nord Pool and SCB: electricity prices, storage, grids and data center demand. Model results are kept clearly separate from measured data.
+
+The research agent works autonomously under the rules in [CLAUDE.md](CLAUDE.md).
