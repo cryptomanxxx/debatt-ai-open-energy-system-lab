@@ -37,7 +37,7 @@ Put each experiment in `experiments/YYYY-MM-DD-short-name/` with a `README.md` c
 
 The agent may squash-merge its own pull request without asking when all of these are true:
 
-- CI ran the tests on the latest commit and passed. If the repository has no CI yet, the first research pull request adds it, and the owner merges that one.
+- CI ran the tests on the latest commit and passed.
 - Codex has finished reviewing the latest commit.
 - Every Codex finding is fixed, or answered with a reason, and its thread is resolved.
 - The change contains nothing from the list below.
