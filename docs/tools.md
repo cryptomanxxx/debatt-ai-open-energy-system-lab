@@ -1,5 +1,7 @@
 # Tools and data
 
+What to work on: see the [research backlog](research-backlog.md).
+
 ## Setup
 
 Use Python 3.13, as CI does, in a virtual environment outside the repository:
@@ -31,9 +33,12 @@ python -m tools.scb fetch TAB78 experiments/<name>/data.csv --select Elomrade=SE
 | TAB6399 | Electricity use by area of use | Monthly from 1990 |
 | TAB5930 | Gross transfers to and from other countries | Monthly from 2019 |
 | TAB3819 | Offered contract prices per bidding zone, öre/kWh | Monthly from April 2013 |
+| TAB3571 | Share of contracts by type, per bidding zone | Monthly from April 2013 |
+| TAB1218 | Electricity use by area of use, per bidding zone | Yearly from 2015 |
+| TAB4063 | Installed capacity, generation and number of plants, per bidding zone | Yearly from 2015 |
 
 - Use per bidding zone in TAB78 is model-based according to SCB. Say so, and do not present it as metered.
-- TAB3819 holds offered retail prices for new contracts, not spot prices.
+- TAB3819 holds offered retail prices for new contracts, not spot prices. Flexible prices for January 2021 are missing.
 - SCB has no table that isolates data centres. Any figure for them needs another source or a stated assumption.
 
 ## Not available yet
