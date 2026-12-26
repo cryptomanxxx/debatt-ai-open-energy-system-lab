@@ -29,6 +29,10 @@ If a data source cannot be reached, say so. Never fill the gap with invented num
 - Keep conclusions within what was tested, and list the limitations.
 - Correct earlier mistakes openly instead of quietly rewriting results.
 
+## Tools and data
+
+Read [docs/tools.md](docs/tools.md) before setting up. It lists the tools that work here, the data sources that can be reached, and the known pitfalls. Correct it when something in it turns out to be wrong.
+
 ## Layout
 
 Put each experiment in `experiments/YYYY-MM-DD-short-name/` with a `README.md` covering question, hypothesis, method, results, limitations and next step. Write everything in English. Keep secrets, personal data and large files out of Git.
