@@ -59,6 +59,8 @@ def to_frame(dataset):
 
     def cells(key):
         found = dataset.get(key) or {}
+        if isinstance(found, str):
+            return [found] * len(frame)
         if isinstance(found, list):
             return found
         return [found.get(str(i)) for i in range(len(frame))]
@@ -69,6 +71,26 @@ def to_frame(dataset):
     frame["value"] = pd.to_numeric(pd.Series(values, dtype="object"))
     frame["status"] = cells("status")
     return frame
+
+
+def notes(dataset):
+    """Collect the footnotes on the table, its dimensions and single values, each with what it applies to."""
+    found = [{"applies_to": "table", "note": note} for note in dataset.get("note", [])]
+    for name, dimension in dataset["dimension"].items():
+        found += [{"applies_to": name, "note": note} for note in dimension.get("note", [])]
+        for code, texts in dimension["category"].get("note", {}).items():
+            found += [{"applies_to": f"{name}={code}", "note": note} for note in texts]
+    return found
+
+
+def search(query):
+    tables, number, pages = [], 1, 1
+    while number <= pages:
+        reply, _ = get("tables", {"query": query, "pageSize": 100, "pageNumber": number})
+        tables += reply["tables"]
+        pages = reply["page"]["totalPages"]
+        number += 1
+    return tables
 
 
 def provenance(dataset, url):
@@ -85,7 +107,7 @@ def provenance(dataset, url):
         "url": url,
         "units": {m: dimensions[m]["category"].get("unit") for m in metrics},
         "labels": {name: d["category"].get("label") for name, d in dimensions.items()},
-        "notes": dataset.get("note", []),
+        "notes": notes(dataset),
     }
 
 
@@ -112,11 +134,11 @@ def main():
     args = parser.parse_args()
 
     if args.command == "search":
-        for table in get("tables", {"query": args.query, "pageSize": 50})[0]["tables"]:
+        for table in search(args.query):
             print(table["id"], table["label"], sep="\t")
     elif args.command == "describe":
         metadata, _ = get(f"tables/{args.table}/metadata", {})
-        print(metadata["label"], *metadata.get("note", []), sep="\n")
+        print(metadata["label"], *(f"Note on {n['applies_to']}: {n['note']}" for n in notes(metadata)), sep="\n")
         for name in metadata["id"]:
             labels = metadata["dimension"][name]["category"]["label"]
             shown = [f"{code} = {label}" for code, label in labels.items()]

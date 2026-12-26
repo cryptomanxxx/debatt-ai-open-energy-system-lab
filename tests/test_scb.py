@@ -42,6 +42,29 @@ def test_incomplete_values_are_rejected():
         scb.to_frame({**DATASET, "value": [1, 2]})
 
 
+def test_one_status_can_cover_every_cell():
+    assert scb.to_frame({**DATASET, "status": "p"})["status"].tolist() == ["p"] * 4
+
+
+def test_notes_on_dimensions_and_values_are_kept():
+    area = {**DATASET["dimension"]["Area"], "note": ["on areas"]}
+    area["category"] = {**area["category"], "note": {"B": ["on B"]}}
+    dataset = {**DATASET, "note": ["on all"], "dimension": {**DATASET["dimension"], "Area": area}}
+    assert [(n["applies_to"], n["note"]) for n in scb.notes(dataset)] == [
+        ("table", "on all"),
+        ("Area", "on areas"),
+        ("Area=B", "on B"),
+    ]
+
+
+def test_search_follows_every_page(monkeypatch):
+    def get(path, params):
+        return {"tables": [params["pageNumber"]], "page": {"totalPages": 3}}, "url"
+
+    monkeypatch.setattr(scb, "get", get)
+    assert scb.search("x") == [1, 2, 3]
+
+
 def test_unselected_dimensions_default_to_all_values():
     params = scb.data_params(["Area", "Time"], {"Time": "top(2)"})
     assert params == {"outputFormat": "json-stat2", "valueCodes[Area]": "*", "valueCodes[Time]": "top(2)"}
