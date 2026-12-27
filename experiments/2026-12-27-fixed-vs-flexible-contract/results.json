@@ -1,0 +1,271 @@
+{
+  "unit": "ore/kWh, nominal; premium = fixed offer minus mean flexible offer afterwards",
+  "primary": {
+    "signing_months": 140,
+    "mean": 18.7959,
+    "interval_95": [
+      -2.4104,
+      47.701
+    ],
+    "median": 6.5198,
+    "share_of_months_fixed_cheaper": 0.3143
+  },
+  "mean_flexible_afterwards": 60.5804,
+  "H1": "inconclusive",
+  "H2": "supported",
+  "signed_2021_by_zone": {
+    "SE1": -7.0852,
+    "SE2": -8.3637,
+    "SE3": -59.9552,
+    "SE4": -57.641
+  },
+  "by_zone": {
+    "SE1": {
+      "signing_months": 140,
+      "mean": 19.004,
+      "interval_95": [
+        1.3171,
+        42.297
+      ],
+      "median": 8.2656,
+      "share_of_months_fixed_cheaper": 0.2857
+    },
+    "SE2": {
+      "signing_months": 140,
+      "mean": 18.4715,
+      "interval_95": [
+        1.0311,
+        41.5141
+      ],
+      "median": 7.1604,
+      "share_of_months_fixed_cheaper": 0.2929
+    },
+    "SE3": {
+      "signing_months": 140,
+      "mean": 14.6004,
+      "interval_95": [
+        -8.0504,
+        43.4639
+      ],
+      "median": 5.2271,
+      "share_of_months_fixed_cheaper": 0.3429
+    },
+    "SE4": {
+      "signing_months": 140,
+      "mean": 23.1078,
+      "interval_95": [
+        -6.0558,
+        65.0174
+      ],
+      "median": 6.0521,
+      "share_of_months_fixed_cheaper": 0.3286
+    }
+  },
+  "by_customer_type": {
+    "1": {
+      "signing_months": 140,
+      "mean": 17.8169,
+      "interval_95": [
+        -3.45,
+        46.5735
+      ],
+      "median": 5.6865,
+      "share_of_months_fixed_cheaper": 0.3286
+    },
+    "2": {
+      "signing_months": 140,
+      "mean": 18.7474,
+      "interval_95": [
+        -2.4429,
+        47.5821
+      ],
+      "median": 6.5844,
+      "share_of_months_fixed_cheaper": 0.3143
+    },
+    "3": {
+      "signing_months": 140,
+      "mean": 19.2944,
+      "interval_95": [
+        -1.8878,
+        48.2776
+      ],
+      "median": 6.9417,
+      "share_of_months_fixed_cheaper": 0.3071
+    },
+    "4": {
+      "signing_months": 140,
+      "mean": 19.3251,
+      "interval_95": [
+        -1.9125,
+        48.412
+      ],
+      "median": 6.925,
+      "share_of_months_fixed_cheaper": 0.3071
+    }
+  },
+  "mean_by_signing_year": {
+    "2013": 6.717,
+    "2014": 7.724,
+    "2015": 5.4556,
+    "2016": -3.495,
+    "2017": -8.4852,
+    "2018": -3.4989,
+    "2019": 18.2047,
+    "2021": -33.2613,
+    "2022": 113.7565,
+    "2023": 80.2076,
+    "2024": 33.0283,
+    "2025": 5.0311
+  },
+  "mean_by_signing_year_and_zone": {
+    "SE1": {
+      "2013": 6.3757,
+      "2014": 7.5953,
+      "2015": 5.3483,
+      "2016": -3.7937,
+      "2017": -8.4082,
+      "2018": -3.6177,
+      "2019": 19.5738,
+      "2021": -7.0852,
+      "2022": 84.504,
+      "2023": 69.8203,
+      "2024": 42.6517,
+      "2025": 11.2833
+    },
+    "SE2": {
+      "2013": 6.4444,
+      "2014": 7.7462,
+      "2015": 5.4622,
+      "2016": -3.6967,
+      "2017": -8.38,
+      "2018": -3.4594,
+      "2019": 19.6373,
+      "2021": -8.3637,
+      "2022": 82.2799,
+      "2023": 69.3311,
+      "2024": 41.7873,
+      "2025": 9.0805
+    },
+    "SE3": {
+      "2013": 6.6822,
+      "2014": 7.8174,
+      "2015": 5.258,
+      "2016": -3.2575,
+      "2017": -8.076,
+      "2018": -2.5191,
+      "2019": 17.7578,
+      "2021": -59.9552,
+      "2022": 101.2224,
+      "2023": 80.996,
+      "2024": 25.4913,
+      "2025": 0.6455
+    },
+    "SE4": {
+      "2013": 7.3657,
+      "2014": 7.7372,
+      "2015": 5.754,
+      "2016": -3.2319,
+      "2017": -9.0766,
+      "2018": -4.3993,
+      "2019": 15.8498,
+      "2021": -57.641,
+      "2022": 187.0198,
+      "2023": 100.683,
+      "2024": 22.1826,
+      "2025": -0.8848
+    }
+  },
+  "sensitivity": {
+    "block_12": {
+      "signing_months": 140,
+      "mean": 18.7959,
+      "interval_95": [
+        -1.7881,
+        46.9853
+      ],
+      "median": 6.5198,
+      "share_of_months_fixed_cheaper": 0.3143
+    },
+    "block_36": {
+      "signing_months": 140,
+      "mean": 18.7959,
+      "interval_95": [
+        -1.1807,
+        47.2459
+      ],
+      "median": 6.5198,
+      "share_of_months_fixed_cheaper": 0.3143
+    },
+    "consumption_weighted": {
+      "signing_months": 140,
+      "mean": 17.4907,
+      "interval_95": [
+        -2.956,
+        45.3719
+      ],
+      "median": 5.5863,
+      "share_of_months_fixed_cheaper": 0.3214
+    },
+    "without_signing_2021_2022": {
+      "signing_months": 116,
+      "mean": 14.3577,
+      "interval_95": [
+        0.9395,
+        36.0953
+      ],
+      "median": 6.7206,
+      "share_of_months_fixed_cheaper": 0.2586
+    },
+    "with_2020_from_eleven_months": {
+      "signing_months": 152,
+      "mean": 17.0469,
+      "interval_95": [
+        -2.7221,
+        45.2019
+      ],
+      "median": 6.1099,
+      "share_of_months_fixed_cheaper": 0.3289
+    },
+    "window_from_signing_month": {
+      "signing_months": 140,
+      "mean": 19.1661,
+      "interval_95": [
+        -1.102,
+        46.9592
+      ],
+      "median": 6.8422,
+      "share_of_months_fixed_cheaper": 0.3
+    },
+    "non_overlapping_subsets_min_max": [
+      9.8952,
+      32.9104
+    ]
+  },
+  "post_hoc": {
+    "without_signing_2022_2023": {
+      "signing_months": 116,
+      "mean": 2.6195,
+      "interval_95": [
+        -8.6252,
+        12.3957
+      ],
+      "median": 5.0143,
+      "share_of_months_fixed_cheaper": 0.3621
+    },
+    "mean_signed_2020_from_eleven_months": -3.3582
+  },
+  "month_shares": {
+    "1": 0.1159,
+    "2": 0.1023,
+    "3": 0.0998,
+    "4": 0.0817,
+    "5": 0.07,
+    "6": 0.059,
+    "7": 0.059,
+    "8": 0.0618,
+    "9": 0.0656,
+    "10": 0.0809,
+    "11": 0.0942,
+    "12": 0.1098
+  }
+}

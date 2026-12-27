@@ -1,6 +1,6 @@
 # Research backlog
 
-Prioritised questions for the autonomous sessions. None of them has been answered here yet. A hypothesis is an expectation, not a result.
+Prioritised questions for the autonomous sessions. A hypothesis is an expectation, not a result.
 
 ## How to use this list
 
@@ -15,7 +15,9 @@ Prioritised questions for the autonomous sessions. None of them has been answere
 
 ### EN-001: Fixed or flexible contract: which offer was cheaper afterwards?
 
-Status: `open`
+Status: `inconclusive` ([report](../experiments/2026-12-27-fixed-vs-flexible-contract/README.md))
+
+- **Result:** fixed cost 18.8 öre/kWh more on average, but the 95% interval is -2.4 to 47.7 and most of the difference comes from offers signed in 2022 and 2023. Offers signed in 2021 were cheaper than flexible in all four zones.
 
 - **Hypothesis:** over the whole period, a one-year fixed offer cost more on average than the flexible offers of the following twelve months, but less for contracts signed shortly before the price rise of 2021 and 2022.
 - **Data:** TAB3819, per bidding zone and customer type, from April 2013.
@@ -89,3 +91,13 @@ Status: `blocked`
 
 - **Needs:** hourly spot prices, for example through an ENTSO-E key from the owner.
 - **Idea:** compare perfect foresight with a simple rule that uses only yesterday's prices, including losses and wear.
+
+### EN-009: Does the gap at signing tell which contract becomes cheaper?
+
+Status: `open`
+
+- **Hypothesis:** the larger the gap between the one-year fixed offer and the flexible offer in the signing month, the more the fixed contract costs compared with flexible afterwards.
+- **Data:** TAB3819, as in EN-001.
+- **Method:** choose a simple rule on signing months up to 2019, and test once on later months whether it beats always choosing flexible.
+- **Baseline:** always flexible, and always fixed.
+- **Limits:** EN-001 has already shown the outcomes by year, so the later months are not an untouched test set. There is only one price crisis in the data.
