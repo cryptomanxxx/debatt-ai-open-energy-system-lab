@@ -32,8 +32,8 @@ Two figures were added after the results were seen. They are marked post hoc and
 ### How to run it
 
 ```bash
-python -m tools.scb fetch TAB3819 prices.csv --select Avtalstyp=avtal1ar,rorligt
-python -m tools.scb fetch TAB6399 use.csv --select AnvOmrade=Bosts --select "Tid=from(2014M01)"
+python -m tools.scb fetch TAB3819 experiments/2026-12-27-fixed-vs-flexible-contract/prices.csv --select Avtalstyp=avtal1ar,rorligt
+python -m tools.scb fetch TAB6399 experiments/2026-12-27-fixed-vs-flexible-contract/use.csv --select AnvOmrade=Bosts --select "Tid=from(2014M01)"
 python experiments/2026-12-27-fixed-vs-flexible-contract/analyse.py
 ```
 
