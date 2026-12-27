@@ -37,6 +37,8 @@ python -m tools.scb fetch TAB78 experiments/<name>/data.csv --select Elomrade=SE
 | TAB1218 | Electricity use by area of use, per bidding zone | Yearly from 2015 |
 | TAB4063 | Installed capacity, generation and number of plants, per bidding zone | Yearly from 2015 |
 
+- `range(2014M01,2025M12)` was refused with 400 on 2026-12-27. Use `from(2014M01)` and cut the period in the code.
+- SCB's documentation at `www.scb.se` could not be reached from a cloud session on 2026-12-27. Only the notes that come with each table are available.
 - Use per bidding zone in TAB78 is model-based according to SCB. Say so, and do not present it as metered.
 - TAB3819 holds offered retail prices for new contracts, not spot prices. Flexible prices for January 2021 are missing.
 - SCB has no table that isolates data centres. Any figure for them needs another source or a stated assumption.
