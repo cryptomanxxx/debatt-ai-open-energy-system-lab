@@ -55,6 +55,7 @@ python -m tools.entsoe flow data/se3-se4.csv --zone SE3 --to SE4 --start 2024-01
 - **Key:** in the owner's cloud environment the network adds the token to each request, so there is none to read, set or print. Elsewhere, set `ENTSOE_TOKEN`. The official guide describes the header only for POST, but GET worked with it on 2026-12-28 while POST timed out.
 - **Do not commit the data.** According to secondary sources, day-ahead prices are not on ENTSO-E's list for free re-use. The terms themselves could not be opened from a cloud session. Write to `data/`, which Git ignores, and commit the exact command, the script and aggregated results.
 - **Time:** dates are Swedish calendar days, times in the file are UTC. SE3 prices change from hourly to 15-minute values on 2025-10-01. Weight by duration when a period spans the change.
+- **Auctions:** Germany (`DE_LU`) has two day-ahead auctions with different prices. The tool keeps the one numbered 1, the coupled European auction, and drops the other.
 - **Left-out values:** ENTSO-E leaves out a point that equals the one before, and the tool fills it in. A value that is missing inside a delivered period therefore looks like a repeat. Look for long constant stretches. Periods that are absent altogether are listed as `gaps` in the `.meta.json` file.
 
 Check against SCB's TAB78 for SE3 in 2024, GWh:

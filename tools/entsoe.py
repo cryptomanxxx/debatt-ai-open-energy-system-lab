@@ -64,8 +64,11 @@ def get(params):
             with urllib.request.urlopen(request, timeout=90) as response:
                 return response.read()
         except urllib.error.HTTPError as error:
+            body = error.read()
+            if error.code == 400 and b"No matching data found" in body:
+                return body
             if (error.code < 500 and error.code != 429) or attempt == ATTEMPTS:
-                raise RuntimeError(f"ENTSO-E answered {error.code}: {error.read().decode()[:600]}") from error
+                raise RuntimeError(f"ENTSO-E answered {error.code}: {body.decode()[:600]}") from error
         except (urllib.error.URLError, TimeoutError):
             if attempt == ATTEMPTS:
                 raise
@@ -85,6 +88,9 @@ def parse(xml):
         raise RuntimeError(f"ENTSO-E refused the request: {reason}")
     rows = []
     for series in root.iterfind("{*}TimeSeries"):
+        # Some zones, such as DE_LU, also have a separate auction with other prices, numbered 2.
+        if (series.findtext("{*}classificationSequence_AttributeInstanceComponent.position") or "1") != "1":
+            continue
         curve = series.findtext("{*}curveType")
         currency, unit = series.findtext("{*}currency_Unit.name"), series.findtext("{*}price_Measure_Unit.name")
         if currency is not None and (currency, unit) != ("EUR", "MWH"):

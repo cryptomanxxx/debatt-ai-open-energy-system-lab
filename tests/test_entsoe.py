@@ -114,3 +114,25 @@ def test_only_temporary_errors_are_retried(monkeypatch, code, calls):
     with pytest.raises(RuntimeError, match=str(code)):
         entsoe.get({"documentType": "A44"})
     assert len(seen) == calls
+
+
+def test_only_the_first_day_ahead_auction_is_kept():
+    tag = "<classificationSequence_AttributeInstanceComponent.position>{}</classificationSequence_AttributeInstanceComponent.position>"
+    first, second = series([(1, 5)], extra=tag.format(1)), series([(1, 6)], extra=tag.format(2))
+    assert values(entsoe.parse(document(second, first))) == [5, 5, 5, 5]
+    assert entsoe.parse(document(second)) == []
+
+
+@pytest.mark.parametrize("text, empty", [("No matching data found for X", True), ("Invalid parameter", False)])
+def test_no_data_with_status_400_is_not_an_error(monkeypatch, text, empty):
+    body = f"<Acknowledgement_MarketDocument {NS}><Reason><text>{text}</text></Reason></Acknowledgement_MarketDocument>"
+
+    def fail(request, timeout):
+        raise urllib.error.HTTPError(request.full_url, 400, "", {}, io.BytesIO(body.encode()))
+
+    monkeypatch.setattr(entsoe.urllib.request, "urlopen", fail)
+    if empty:
+        assert entsoe.parse(entsoe.get({})) == []
+    else:
+        with pytest.raises(RuntimeError, match="Invalid parameter"):
+            entsoe.get({})
