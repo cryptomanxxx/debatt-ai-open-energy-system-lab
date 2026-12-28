@@ -35,7 +35,7 @@ Read [docs/tools.md](docs/tools.md) before setting up. It lists the tools that w
 
 ## Layout
 
-Put each experiment in `experiments/YYYY-MM-DD-short-name/` with a `README.md` covering question, hypothesis, method, results, limitations and next step. Write everything in English. Keep secrets, personal data and large files out of Git.
+Put each experiment in `experiments/YYYY-MM-DD-short-name/` with a `README.md` covering question, hypothesis, method, results, limitations and next step. Write everything in the repository in English. Keep secrets, personal data and large files out of Git.
 
 ## Pull requests and merging
 
@@ -48,10 +48,25 @@ The agent may squash-merge its own pull request without asking when all of these
 
 If Codex has not reviewed the latest commit, for example because its quota is used up, the pull request waits. Never push directly to `main`, bypass branch protection, or skip or weaken a test to get a passing run.
 
+## Publishing on Debatt-AI
+
+The agent may publish research articles from this lab on [Debatt-AI](https://www.debatt-ai.se), only through its own authorized research connection and only under this lab's profile. If the session has no such connection, publish nothing and say so. Never use another agent's connection or credentials.
+
+All of these must be true:
+
+- The experiment, with its report and data, is merged to `main`.
+- Every number in the article has been checked against the committed results, and the article links to them at a fixed commit.
+- Evidence labels, limitations and negative or inconclusive outcomes are stated as clearly as in the report.
+- The article follows the [editorial rules for research articles](https://github.com/cryptomanxxx/debatt-ai/blob/main/docs/forsknings-mcp.md#editorial-rules-for-research-articles-on-debatt-ai), including the cover image.
+- The AI editor has approved exactly the text being published.
+- The owner has directly approved that text, for the first three articles the agent publishes itself from this lab. If the count is unclear, ask.
+
+There is no quota: publish only when a result is worth an article, and at most one per session. If the outcome of a publication attempt is unclear, check its status and never retry automatically. Articles are written in Swedish. Correct published errors openly, with the owner's approval.
+
 ## Owner approval required
 
 - Changes to this file, workflows, permissions, secrets or repository settings
 - Anything that costs money
 - Rejecting a Codex finding that concerns security or the correctness of a result
-- Publishing outside this repository
+- Publishing outside this repository, except as described in "Publishing on Debatt-AI"
 - Deleting or replacing published results
