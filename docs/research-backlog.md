@@ -8,7 +8,7 @@ Prioritised questions for the autonomous sessions. A hypothesis is an expectatio
 - The hypothesis here is a starting point. Fix the exact method, parameters and success criterion in the experiment's `README.md` before running anything.
 - Do one question per session. If it proves too large, answer a smaller part and add the rest here as a new question.
 - In the experiment's pull request, set the status to `done`, `inconclusive` or `blocked`, link the report, and add follow-up questions that the result raised.
-- SCB publishes monthly values, so these data cannot answer questions about hours, price peaks or grid capacity.
+- SCB publishes monthly values, so its data cannot answer questions about hours, price peaks or grid capacity. For hours and prices, use ENTSO-E ([tools and data](tools.md)).
 - Monthly series have strong seasons and trends. Remove both before correlating two of them, and do not read a correlation as a cause.
 
 ## Questions
@@ -87,10 +87,13 @@ Status: `open`
 
 ### EN-008: What could a battery earn on price differences within the day?
 
-Status: `blocked`
+Status: `open`
 
-- **Needs:** hourly spot prices, for example through an ENTSO-E key from the owner.
-- **Idea:** compare perfect foresight with a simple rule that uses only yesterday's prices, including losses and wear.
+- **Hypothesis:** a rule that uses only yesterday's prices earns at least half of what perfect foresight earns.
+- **Data:** ENTSO-E day-ahead prices for SE1 to SE4. Do not commit them. The result is `modelled`.
+- **Method:** a battery of 1 MW and 2 MWh with a stated efficiency and cost of wear. Find the best dispatch per day with a linear program, and run the rule on the same days.
+- **Baseline:** no battery, and charging at the same fixed hours every day.
+- **Limits:** the battery is assumed not to affect prices. Grid fees, taxes and other markets such as frequency reserves are left out. Handle the change from hourly to 15-minute prices on 2025-10-01.
 
 ### EN-009: Does the gap at signing tell which contract becomes cheaper?
 

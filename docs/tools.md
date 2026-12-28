@@ -43,15 +43,38 @@ python -m tools.scb fetch TAB78 experiments/<name>/data.csv --select Elomrade=SE
 - TAB3819 holds offered retail prices for new contracts, not spot prices. Flexible prices for January 2021 are missing.
 - SCB has no table that isolates data centres. Any figure for them needs another source or a stated assumption.
 
+## Prices and hourly data: ENTSO-E
+
+`tools/entsoe.py` fetches day-ahead prices, load, generation per type and flows between zones:
+
+```bash
+python -m tools.entsoe price data/se3-price.csv --zone SE3 --start 2024-01-01 --end 2025-01-01
+python -m tools.entsoe flow data/se3-se4.csv --zone SE3 --to SE4 --start 2024-01-01 --end 2025-01-01
+```
+
+- **Key:** in the owner's cloud environment the network adds the token to each request, so there is none to read, set or print. Elsewhere, set `ENTSOE_TOKEN`. The official guide describes the header only for POST, but GET worked with it on 2026-12-28 while POST timed out.
+- **Do not commit the data.** According to secondary sources, day-ahead prices are not on ENTSO-E's list for free re-use. The terms themselves could not be opened from a cloud session. Write to `data/`, which Git ignores, and commit the exact command, the script and aggregated results.
+- **Time:** dates are Swedish calendar days, times in the file are UTC. SE3 prices change from hourly to 15-minute values on 2025-10-01. Weight by duration when a period spans the change.
+- **Left-out values:** ENTSO-E leaves out a point that equals the one before, and the tool fills it in. A value that is missing inside a delivered period therefore looks like a repeat. Look for long constant stretches. Periods that are absent altogether are listed as `gaps` in the `.meta.json` file.
+
+Check against SCB's TAB78 for SE3 in 2024, GWh:
+
+| | ENTSO-E | SCB | Difference |
+| --- | --- | --- | --- |
+| Load / total usage | 83,843 | 84,412 | -0.7% |
+| Nuclear | 48,598 | 48,665 | -0.1% |
+| Hydro | 11,634 | 11,544 | +0.8% |
+| Wind | 10,116 | 10,450 | -3.2% |
+| Solar | 1,058 | 2,610 | -59% |
+
+Do not use ENTSO-E's solar figures for Sweden as total production: most of it is missing. The definitions differ between the sources, so small differences are expected.
+
 ## Not available yet
 
 | Source | Would give | Status on 2026-12-26 |
 | --- | --- | --- |
 | Energy Charts (`api.energy-charts.info`) | Spot prices and generation, no key | Allowed by the network, but answered 503 on every attempt. Try again. |
-| ENTSO-E Transparency Platform | Spot prices, load, generation, flows | Needs an API key from the owner |
 | Nord Pool (`data.nordpoolgroup.com`) | Spot prices | Website reachable. No client: check the terms of use before any automated download or reuse. |
-
-Until one of them works there are no hourly or spot price data. Choose questions that monthly data can answer, or label the input `synthetic`.
 
 ## Adding a package
 
