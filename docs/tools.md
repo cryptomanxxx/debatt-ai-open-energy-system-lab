@@ -12,7 +12,7 @@ uv pip install --python ~/.venvs/energy/bin/python -r requirements.txt
 ~/.venvs/energy/bin/python -m pytest -q
 ```
 
-NumPy, pandas and SciPy are installed. For optimisation, such as storage dispatch, `scipy.optimize.linprog` and `milp` use the HiGHS solver.
+NumPy, pandas, SciPy and Matplotlib (for figures) are installed. For optimisation, such as storage dispatch, `scipy.optimize.linprog` and `milp` use the HiGHS solver.
 
 ## Official statistics: SCB
 

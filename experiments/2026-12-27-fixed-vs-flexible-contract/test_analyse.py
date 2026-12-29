@@ -82,3 +82,16 @@ def test_committed_results_follow_from_the_committed_data():
     offer = raw[(raw.Avtalstyp == "avtal1ar") & (raw.Tid == "2017M12")].value.item()
     assert len(later) == 12
     assert premium.loc["2017-12", ("SE3", 3)] == pytest.approx(offer - later.mean())
+
+
+def test_figure_shows_the_committed_yearly_means_and_marks_2020_as_missing():
+    figure_spec = importlib.util.spec_from_file_location("fixed_vs_flexible_figure", HERE / "figure.py")
+    figure = importlib.util.module_from_spec(figure_spec)
+    figure_spec.loader.exec_module(figure)
+    results = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
+    rows = dict(figure.bars(results))
+    assert list(rows) == list(range(2013, 2026))
+    assert rows[2020] is None
+    assert {str(y): v for y, v in rows.items() if v is not None} == results["mean_by_signing_year"]
+    texts = [text.get_text() for text in figure.draw(results).axes[0].texts]
+    assert {"utelämnat", "−33,3", "+113,8"} <= set(texts)

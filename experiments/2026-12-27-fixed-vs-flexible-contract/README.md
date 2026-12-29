@@ -37,7 +37,7 @@ python -m tools.scb fetch TAB6399 experiments/2026-12-27-fixed-vs-flexible-contr
 python experiments/2026-12-27-fixed-vs-flexible-contract/analyse.py
 ```
 
-The two CSV files are committed here, so only the last command is needed. Versions: Python 3.13 and the packages pinned in `requirements.txt`.
+The two CSV files are committed here, so only the last command is needed. `figure.py` in the same folder draws the [cover image](../../research/article-images/en-001-results.png) for an article from `results.json`. It was added on 2026-12-29 and changes no result. Versions: Python 3.13 and the packages pinned in `requirements.txt`.
 
 ## Results
 
