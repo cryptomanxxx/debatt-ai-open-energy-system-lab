@@ -84,7 +84,7 @@ In the twelve subsets with one signing month per year the mean premium runs from
 ## Limitations
 
 - These are average offers for new contracts, without electricity tax, VAT, discounts or bonuses. They are not what households paid, and a customer could do better or worse than the average.
-- Whether the prices include the suppliers' fixed fees was not verified: SCB's documentation site could not be reached from the session. If fees differ between contract types, the premium is affected.
+- Whether the prices include the suppliers' fixed fees was not verified: SCB's documentation site could not be reached from the session. If fees differ between contract types, the premium is affected. *Update 2026-12-30: partly settled, see [the follow-up](#follow-up-2026-12-30-are-fixed-fees-included).*
 - The flexible side uses offers to new customers in each month. An existing customer may have had another price.
 - Signing months in 2020 are left out of the primary result because the flexible price for 2021M01 is missing. These are contracts signed just before the rise. With the eleven months that exist, their mean premium is -3.4 (post hoc). H2 therefore rests on 2021 alone, when prices were already rising, and on one episode.
 - There are about eleven independent years and one crisis. A bootstrap cannot represent crises that did not happen, and with so few independent blocks the interval is probably too narrow.
@@ -94,3 +94,13 @@ In the twelve subsets with one signing month per year the mean premium runs from
 ## Next step
 
 EN-009 in the [backlog](../../docs/research-backlog.md): could the gap between fixed and flexible offers at signing have told a customer which would be cheaper? The question about fixed fees should be settled when SCB's documentation can be reached.
+
+## Follow-up 2026-12-30: are fixed fees included?
+
+SCB's documentation could be opened on 2026-12-30. No data, calculation or verdict above has changed. SCB's statements are summarised here in English; the documents are in Swedish.
+
+- **2015 and 2016:** any fixed yearly fees are converted to öre per kWh, using an assumed yearly use for each type of customer, and added to the supplier's price per kWh. The flexible price is the month's average spot price including all surcharges. ([2015](https://www.scb.se/contentassets/1e73cca715aa4bfba4f951d86537bf59/en0301_do_-2015.pdf), [2016](https://www.scb.se/contentassets/1e73cca715aa4bfba4f951d86537bf59/en0301_do_-2016.pdf))
+- **2023, 2024 and 2026:** the flexible price is calculated from the spot price, fixed surcharges and variable costs. For fixed-price contracts the documents only say that the price reported by the suppliers is averaged; they do not mention fees. ([2023](https://www.scb.se/contentassets/1e73cca715aa4bfba4f951d86537bf59/en0301/en0301_st_2023_v1_20240925.pdf), [2024](https://www.scb.se/contentassets/1e73cca715aa4bfba4f951d86537bf59/en0301/en0301_staf_2024_v1_20241003.pdf), [2026](https://www.scb.se/contentassets/1e73cca715aa4bfba4f951d86537bf59/en0301/en0301_staf_2026_v1_20260522.pdf))
+- **2022, 2023, 2025 and 2026:** SCB calls the monthly figures fully comparable between contract types. ([2022](https://www.scb.se/contentassets/1e73cca715aa4bfba4f951d86537bf59/en0301/en0301_kd_2022_kh_20230308.pdf), [2023](https://www.scb.se/contentassets/1e73cca715aa4bfba4f951d86537bf59/en0301/en0301_kd_2023_v1_20240925.pdf), [2025](https://www.scb.se/contentassets/1e73cca715aa4bfba4f951d86537bf59/en0301/en0301_kd_2025_v1_20250324.pdf), [2026](https://www.scb.se/contentassets/1e73cca715aa4bfba4f951d86537bf59/en0301/en0301_kd_2026_v2_20261204.pdf))
+
+**What this means:** the fees were included in 2015 and 2016, and SCB supports comparing the two contract types. That makes a distortion from fees less likely than the limitation above suggests. It is not confirmed for the whole period: no document read here states how fees in fixed-price contracts were treated in other years. Documents for 2019 to 2021 were not listed on SCB's page, and not every other year was read.
