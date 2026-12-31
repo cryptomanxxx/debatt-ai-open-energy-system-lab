@@ -27,7 +27,9 @@ Status: `inconclusive` ([report](../experiments/2026-12-27-fixed-vs-flexible-con
 
 ### EN-002: How well can monthly electricity use be forecast?
 
-Status: `open`
+Status: `done` ([report](../experiments/2026-12-31-monthly-use-forecast/README.md))
+
+- **Result:** supported. Calendar month and a linear trend over ten years gave 25.4% lower error than last year's value from 2019 onwards, 95% interval 13.5% to 33.5%. A model without trend already gave 20.7%. With horizons 3 to 12 only, the interval starts at 9.4%.
 
 - **Hypothesis:** a model with trend and season beats repeating last year's value by at least 10% in mean absolute error, one to twelve months ahead.
 - **Data:** TAB6399, domestic consumption, monthly from 1990.
@@ -104,3 +106,13 @@ Status: `open`
 - **Method:** choose a simple rule on signing months up to 2019, and test once on later months whether it beats always choosing flexible.
 - **Baseline:** always flexible, and always fixed.
 - **Limits:** EN-001 has already shown the outcomes by year, so the later months are not an untouched test set. There is only one price crisis in the data.
+
+### EN-010: How much of the error in forecasts of monthly use is temperature?
+
+Status: `open`
+
+- **Hypothesis:** if the temperature of the target month were known, the error of the model chosen in EN-002 would fall by at least a third.
+- **Data:** TAB6399, and monthly temperatures from a source that has to be set up first, for example SMHI's open data. Whether it can be reached, and its licence, have not been checked.
+- **Method:** add heating degree days to the model from EN-002, chosen on data up to 2018, and use the temperature that occurred.
+- **Baseline:** the same model without temperature.
+- **Limits:** the temperature is not known in advance, so this explains the error and is not a forecast. EN-002 has already shown the test period, so it is not an untouched test set.

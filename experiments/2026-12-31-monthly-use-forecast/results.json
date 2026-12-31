@@ -1,0 +1,164 @@
+{
+  "unit": "GWh per month; reductions are shares of the baseline's mean absolute error",
+  "selection": {
+    "origins": 157,
+    "mae": {
+      "drift_3": 477.0725,
+      "drift_5": 457.0969,
+      "drift_10": 421.1105,
+      "regression_5": 444.7396,
+      "regression_10": 399.7929,
+      "regression_15": 456.9081,
+      "level_3": 437.3326,
+      "level_5": 420.3987,
+      "level_10": 405.5197,
+      "holt_winters": 401.4505,
+      "baseline": 510.0494
+    }
+  },
+  "chosen": "regression_10",
+  "test": {
+    "origins": 83,
+    "forecasts": 996,
+    "mean_use": 11412.1657,
+    "mae_model": 382.5268,
+    "mae_baseline": 512.9829,
+    "reduction": 0.2543,
+    "interval_95": [
+      0.1351,
+      0.335
+    ],
+    "bias_model": 65.8145,
+    "bias_baseline": 41.4689
+  },
+  "hypothesis": "supported",
+  "sensitivity": {
+    "block_12": [
+      0.1498,
+      0.3415
+    ],
+    "block_36": [
+      0.1383,
+      0.3277
+    ],
+    "horizons_3_to_12": {
+      "reduction": 0.241,
+      "interval_95": [
+        0.0942,
+        0.3348
+      ]
+    }
+  },
+  "descriptive": {
+    "by_horizon": {
+      "1": 0.3236,
+      "2": 0.3153,
+      "3": 0.2915,
+      "4": 0.251,
+      "5": 0.2359,
+      "6": 0.2357,
+      "7": 0.2379,
+      "8": 0.2349,
+      "9": 0.235,
+      "10": 0.2279,
+      "11": 0.2261,
+      "12": 0.2329
+    },
+    "by_target_year": {
+      "2019": {
+        "forecasts": 78,
+        "mae_model": 245.2581,
+        "mae_baseline": 323.5513,
+        "reduction": 0.242
+      },
+      "2020": {
+        "forecasts": 144,
+        "mae_model": 400.9069,
+        "mae_baseline": 431.9167,
+        "reduction": 0.0718
+      },
+      "2021": {
+        "forecasts": 144,
+        "mae_model": 546.0974,
+        "mae_baseline": 725.3333,
+        "reduction": 0.2471
+      },
+      "2022": {
+        "forecasts": 144,
+        "mae_model": 292.9499,
+        "mae_baseline": 574.4167,
+        "reduction": 0.49
+      },
+      "2023": {
+        "forecasts": 144,
+        "mae_model": 551.398,
+        "mae_baseline": 647.5,
+        "reduction": 0.1484
+      },
+      "2024": {
+        "forecasts": 144,
+        "mae_model": 294.8125,
+        "mae_baseline": 552.75,
+        "reduction": 0.4666
+      },
+      "2025": {
+        "forecasts": 143,
+        "mae_model": 231.8426,
+        "mae_baseline": 262.9021,
+        "reduction": 0.1181
+      },
+      "2026": {
+        "forecasts": 55,
+        "mae_model": 514.6428,
+        "mae_baseline": 470.9636,
+        "reduction": -0.0927
+      }
+    },
+    "test_all_models": {
+      "drift_3": {
+        "mae": 479.1968,
+        "reduction": 0.0659
+      },
+      "drift_5": {
+        "mae": 429.5685,
+        "reduction": 0.1626
+      },
+      "drift_10": {
+        "mae": 408.4084,
+        "reduction": 0.2039
+      },
+      "regression_5": {
+        "mae": 410.6132,
+        "reduction": 0.1996
+      },
+      "regression_10": {
+        "mae": 382.5268,
+        "reduction": 0.2543
+      },
+      "regression_15": {
+        "mae": 366.0729,
+        "reduction": 0.2864
+      },
+      "level_3": {
+        "mae": 430.1795,
+        "reduction": 0.1614
+      },
+      "level_5": {
+        "mae": 413.0293,
+        "reduction": 0.1948
+      },
+      "level_10": {
+        "mae": 406.6858,
+        "reduction": 0.2072
+      },
+      "holt_winters": {
+        "mae": 406.8441,
+        "reduction": 0.2069
+      },
+      "baseline": {
+        "mae": 512.9829,
+        "reduction": 0.0
+      }
+    }
+  }
+}
