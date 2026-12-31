@@ -63,3 +63,13 @@ def test_a_gap_in_the_series_is_refused(tmp_path):
     path.write_text("Tid,value\n2020M01,1\n2020M03,1\n")
     with pytest.raises(ValueError):
         analyse.load_use(path)
+
+
+def test_the_committed_results_follow_from_the_committed_data():
+    results, table = analyse.analyse(analyse.load_use(HERE / "use.csv"))
+    saved = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
+    assert results["chosen"] == saved["chosen"]
+    assert results["hypothesis"] == saved["hypothesis"]
+    for key in ["mae_model", "mae_baseline", "reduction", "interval_95"]:
+        assert results["test"][key] == pytest.approx(saved["test"][key], abs=1e-3)
+    assert len(table) == saved["test"]["forecasts"] == len(pd.read_csv(HERE / "test_forecasts.csv"))
